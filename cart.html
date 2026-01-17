@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS Кошик</title>
+    <link href="cart.css" rel="stylesheet" />
+</head>
+<body>
+
+    <div class="products-grid">
+        <div class="product-card">
+            <h3>MacBook Air</h3>
+            <p>45,000 грн</p>
+            <button onclick="addToCart(1, 'MacBook Air', 45000)">У кошик</button>
+        </div>
+        <div class="product-card">
+            <h3>iPhone 15</h3>
+            <p>32,000 грн</p>
+            <button onclick="addToCart(2, 'iPhone 15', 32000)">У кошик</button>
+        </div>
+        <div class="product-card">
+            <h3>AirPods Pro</h3>
+            <p>9,500 грн</p>
+            <button onclick="addToCart(3, 'AirPods Pro', 9500)">У кошик</button>
+        </div>
+    </div>
+
+    <div class="cart-container">
+        <h3 class="cart-title">Кошик 🛒</h3>
+        <ul id="cart-items">
+            </ul>
+        
+        <div class="total-section">
+            Разом: <span id="total-price">0</span> грн
+        </div>
+
+        <button class="clear-btn" onclick="clearCart()">Очистити все</button>
+    </div>
+
+    <script src="cart.js">
+       
+    </script>
+</body>
+</html>

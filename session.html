@@ -1,0 +1,34 @@
+<div class="form-container">
+    <h3>Напишіть нам</h3>
+    <textarea id="messageField" placeholder="Ваше повідомлення..."></textarea>
+    <p id="status">Дані зберігаються у Session Storage</p>
+    <button onclick="submitForm()">Надіслати</button>
+</div>
+
+<script>
+    const messageField = document.getElementById('messageField');
+const statusText = document.getElementById('status');
+
+// 1. При завантаженні сторінки перевіряємо, чи є збережений текст
+window.onload = () => {
+    const savedMessage = sessionStorage.getItem('draftMessage');
+    if (savedMessage) {
+        messageField.value = savedMessage;
+        statusText.textContent = "Чернетку відновлено з сесії";
+    }
+};
+
+// 2. Слухаємо подію введення тексту і зберігаємо його
+messageField.addEventListener('input', () => {
+    sessionStorage.setItem('draftMessage', messageField.value);
+    statusText.textContent = "Зберігаємо...";
+});
+
+// 3. При "відправці" очищуємо сесію
+function submitForm() {
+    alert("Повідомлення надіслано: " + messageField.value);
+    sessionStorage.removeItem('draftMessage'); // Видаляємо лише цей ключ
+    messageField.value = '';
+    statusText.textContent = "Дані надіслано, сесію очищено";
+}
+</script>

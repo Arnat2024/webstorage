@@ -1,0 +1,54 @@
+<div class="language-selector">
+    <p>Оберіть мову сайту:</p>
+    <button onclick="changeLanguage('uk')">Українська</button>
+    <button onclick="changeLanguage('en')">English</button>
+    <p id="current-lang">Поточна мова: не обрано</p>
+</div>
+
+<script>
+    const langDisplay = document.getElementById('current-lang');
+
+    function changeLanguage(lang) {
+        setCookie('user_lang', lang, 30); // Зберігаємо на 30 днів
+        applyLanguage(lang);
+    }
+
+    function applyLanguage(lang) {
+        langDisplay.textContent = "Поточна мова: " + (lang === 'uk' ? '🇺🇦 Українська' : '🇬🇧 English');
+    }
+
+    // При завантаженні сторінки перевіряємо наявність куки
+    window.onload = () => {
+        const savedLang = getCookie('user_lang');
+        if (savedLang) {
+            applyLanguage(savedLang);
+        }
+    };
+
+
+// 1. Функція встановлення куки
+function setCookie(name, value, days) {
+    let expires = "";
+    if (days) {
+        const date = new Date();
+        // Конвертуємо дні у мілісекунди
+        date.setTime(date.getTime() + (days * 24 * 60 * 60 * 1000));
+        expires = "; expires=" + date.toUTCString();
+    }
+    // Записуємо куку (важливо вказати path=/, щоб вона була доступна на всьому сайті)
+    document.cookie = name + "=" + (value || "") + expires + "; path=/; SameSite=Lax";
+}
+
+// 2. Функція отримання куки за назвою
+function getCookie(name) {
+    const nameEQ = name + "=";
+    const ca = document.cookie.split(';');
+    for(let i = 0; i < ca.length; i++) {
+        let c = ca[i];
+        while (c.charAt(0) == ' ') c = c.substring(1, c.length);
+        if (c.indexOf(nameEQ) == 0) return c.substring(nameEQ.length, c.length);
+    }
+    return null;
+}
+
+</script>
